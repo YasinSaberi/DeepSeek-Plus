@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "DeepSeek Plus — Persian & Reading Upgrade",
+  "short_name": "DeepSeek Plus",
+  "version": "1.0.0",
+  "description": "بهبود نمایش فارسی، متن‌های ترکیبی، فرمول‌ها و کدها در DeepSeek به‌همراه ابزارهای مطالعه و بهره‌وری.",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["https://chat.deepseek.com/*"],
+  "action": {
+    "default_title": "DeepSeek Plus",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://chat.deepseek.com/*"],
+      "js": ["content.js"],
+      "css": ["styles/content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>DeepSeek Plus</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="logo">D+</div>
+      <div><h1>DeepSeek Plus</h1><p>بهبود تجربه فارسی در DeepSeek</p></div>
+      <span class="version">v1.0</span>
+    </header>
+    <div class="status" id="status"><span class="dot"></span><span>در حال بررسی صفحه…</span></div>
+    <section class="controls">
+      <label class="toggle"><span><b>فعال‌سازی افزونه</b><small>اعمال اصلاحات روی پاسخ‌ها</small></span><input type="checkbox" data-setting="enabled"><i></i></label>
+      <label class="toggle"><span><b>فارسی و متن ترکیبی</b><small>جهت پاراگراف‌ها و علائم</small></span><input type="checkbox" data-setting="rtl"><i></i></label>
+      <label class="toggle"><span><b>فرمول و کد</b><small>جدا کردن محتوای LTR از RTL</small></span><input type="checkbox" data-setting="math"><i></i></label>
+      <label class="toggle"><span><b>Focus Mode</b><small>مخفی کردن سایدبار</small></span><input type="checkbox" data-setting="focus"><i></i></label>
+      <label class="toggle"><span><b>Reading Mode</b><small>عرض و فاصله مناسب مطالعه</small></span><input type="checkbox" data-setting="reading"><i></i></label>
+    </section>
+    <section class="quick">
+      <button id="open-panel" class="primary">باز کردن پنل کامل در DeepSeek</button>
+      <a href="https://chat.deepseek.com/" target="_blank" rel="noreferrer">رفتن به DeepSeek ↗</a>
+    </section>
+    <footer>تنظیمات به‌صورت محلی ذخیره می‌شوند؛ هیچ داده‌ای ارسال نمی‌شود.</footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
