@@ -1,0 +1,95 @@
+/* DeepSeek Plus — page-level enhancements. Scoped to DeepSeek's rendered answer areas. */
+:root {
+  --dsp-font-size: 16px;
+  --dsp-line-height: 1.85;
+  --dsp-content-width: 920px;
+  --dsp-font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Typography intentionally targets rendered answer containers only. */
+html.dsp-plus-enabled.dsp-plus-typography .ds-markdown,
+html.dsp-plus-enabled.dsp-plus-typography .markdown-body,
+html.dsp-plus-enabled.dsp-plus-typography [class*="markdown-content"] {
+  font-family: var(--dsp-font-family) !important;
+  font-size: var(--dsp-font-size) !important;
+  line-height: var(--dsp-line-height) !important;
+  overflow-wrap: anywhere;
+}
+
+html.dsp-plus-enabled.dsp-plus-typography .ds-markdown p,
+html.dsp-plus-enabled.dsp-plus-typography .ds-markdown li,
+html.dsp-plus-enabled.dsp-plus-typography .ds-markdown blockquote,
+html.dsp-plus-enabled.dsp-plus-typography .markdown-body p,
+html.dsp-plus-enabled.dsp-plus-typography .markdown-body li {
+  line-height: var(--dsp-line-height) !important;
+}
+
+/* Paragraphs with Persian text get a stable RTL base direction; the Unicode bidi algorithm
+   keeps embedded Latin runs in their natural left-to-right order. */
+html.dsp-plus-enabled .dsp-rtl-block {
+  direction: rtl !important;
+  text-align: right !important;
+  unicode-bidi: normal;
+}
+
+html.dsp-plus-enabled .dsp-rtl-block :is(ul, ol) { padding-inline-start: 1.7em; padding-inline-end: 0; }
+html.dsp-plus-enabled .dsp-rtl-block li { text-align: right; }
+html.dsp-plus-enabled .dsp-rtl-block :is(code, kbd, samp) {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+  display: inline-block;
+}
+
+/* Math is isolated from Persian bidi flow. */
+html.dsp-plus-enabled .dsp-ltr-isolate,
+html.dsp-plus-enabled .katex,
+html.dsp-plus-enabled .katex-display,
+html.dsp-plus-enabled mjx-container,
+html.dsp-plus-enabled .MathJax {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+  text-align: left !important;
+}
+html.dsp-plus-enabled .katex-display { display: block; overflow-x: auto; overflow-y: hidden; max-width: 100%; padding: .25em 0; }
+
+/* Code remains left-to-right and horizontally scrollable. */
+html.dsp-plus-enabled .dsp-code-ltr,
+html.dsp-plus-enabled pre,
+html.dsp-plus-enabled .md-code-block {
+  direction: ltr !important;
+  text-align: left !important;
+  unicode-bidi: isolate !important;
+  max-width: 100%;
+}
+html.dsp-plus-enabled pre { overflow-x: auto; }
+html.dsp-plus-enabled pre code { white-space: pre; overflow-wrap: normal; }
+
+html.dsp-plus-enabled .dsp-auto-input { text-align: start; }
+
+html.dsp-plus-enabled[data-dsp-theme="soft-light"] .ds-markdown,
+html.dsp-plus-enabled[data-dsp-theme="soft-light"] .markdown-body {
+  color: #243247 !important;
+  background: #f8fafc !important;
+  border-radius: 12px;
+}
+html.dsp-plus-enabled[data-dsp-theme="soft-light"] .ds-markdown :is(p,li,blockquote,h1,h2,h3,h4,td,th),
+html.dsp-plus-enabled[data-dsp-theme="soft-light"] .markdown-body :is(p,li,blockquote,h1,h2,h3,h4,td,th) { color: #243247 !important; }
+html.dsp-plus-enabled[data-dsp-theme="soft-dark"] .ds-markdown,
+html.dsp-plus-enabled[data-dsp-theme="soft-dark"] .markdown-body {
+  color: #e5edf8 !important;
+  background: #172234 !important;
+  border-radius: 12px;
+}
+html.dsp-plus-enabled[data-dsp-theme="soft-dark"] .ds-markdown :is(p,li,blockquote,h1,h2,h3,h4,td,th),
+html.dsp-plus-enabled[data-dsp-theme="soft-dark"] .markdown-body :is(p,li,blockquote,h1,h2,h3,h4,td,th) { color: #e5edf8 !important; }
+
+html.dsp-plus-reading .ds-markdown,
+html.dsp-plus-reading .markdown-body { max-width: min(var(--dsp-content-width), calc(100vw - 40px)) !important; margin-inline: auto !important; }
+html.dsp-plus-reading .ds-markdown p,
+html.dsp-plus-reading .markdown-body p { margin-block: .85em !important; }
+html.dsp-plus-focus aside,
+html.dsp-plus-focus [class*="sidebar" i] { display: none !important; }
+html.dsp-plus-focus .ds-markdown,
+html.dsp-plus-focus .markdown-body { max-width: min(var(--dsp-content-width), calc(100vw - 44px)) !important; margin-inline: auto !important; }
+
+.dsp-search-hit { outline: 2px solid #60a5fa !important; outline-offset: 7px !important; border-radius: 8px; transition: outline-color .2s; }
